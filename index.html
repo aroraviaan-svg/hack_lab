@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberLab - Vulnerable Practice Site</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #121212; color: #e0e0e0; max-width: 700px; margin: 40px auto; padding: 20px; }
+        .card { background: #1e1e1e; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #333; }
+        input, button { padding: 10px; margin-top: 10px; border-radius: 4px; border: none; }
+        input { width: 70%; background: #2c2c2c; color: #fff; }
+        button { background: #00e676; color: #000; font-weight: bold; cursor: pointer; }
+        #admin-panel { display: none; border: 2px solid #ff5252; }
+    </style>
+</head>
+<body>
+
+    <h1>🛡️ CyberLab Practice Target</h1>
+    <p>Welcome! Your goal is to find and exploit the 3 hidden vulnerabilities on this page.</p>
+
+    <!-- CHALLENGE 1: DOM-Based XSS -->
+    <div class="card">
+        <h2>Challenge 1: User Greeting (XSS)</h2>
+        <p>Enter your name to display a custom welcome banner:</p>
+        <input type="text" id="nameInput" placeholder="Enter your name...">
+        <button onclick="greetUser()">Greet Me</button>
+        <h3 id="greetingOutput"></h3>
+    </div>
+
+    <!-- CHALLENGE 2: Hardcoded Credentials -->
+    <div class="card">
+        <h2>Challenge 2: Admin Login</h2>
+        <p>Only authorized administrators can unlock the secret vault.</p>
+        <input type="password" id="passInput" placeholder="Enter Admin Password">
+        <button onclick="checkLogin()">Unlock Vault</button>
+        <p id="loginStatus"></p>
+    </div>
+
+    <!-- CHALLENGE 3: Hidden DOM Element / Client-Side Access Control -->
+    <div class="card" id="admin-panel">
+        <h2>🚩 Secret Admin Vault</h2>
+        <p>Congratulations! You bypassed the login.</p>
+        <p><strong>FLAG:</strong> <code>FLAG{CL13NT_S1D3_S3CUR1TY_F41L}</code></p>
+    </div>
+
+    <!-- Developer Note: Remember to remove the debug flag before production! FLAG{S0URC3_C0D3_L34K} -->
+
+    <script>
+        // Vulnerable function using innerHTML instead of textContent
+        function greetUser() {
+            const name = document.getElementById("nameInput").value;
+            document.getElementById("greetingOutput").innerHTML = "Hello, " + name + "!";
+        }
+
+        // Vulnerable client-side authentication
+        function checkLogin() {
+            const password = document.getElementById("passInput").value;
+            const secret = "SuperSecret2026!"; 
+            if (password === secret) {
+                document.getElementById("admin-panel").style.display = "block";
+                document.getElementById("loginStatus").innerText = "Access Granted!";
+            } else {
+                document.getElementById("loginStatus").innerText = "Access Denied!";
+            }
+        }
+    </script>
+</body>
+</html>
